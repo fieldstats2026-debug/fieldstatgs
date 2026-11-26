@@ -1,5 +1,5 @@
 // Mapa de pantallas: cada <div class="screen" id="screen-..."> del index.html original
-// pasa a ser una ruta de Next.js. `hito` indica en qué hito de la etapa 1 se porta.
+// pasa a ser una ruta de Next.js. `hito` indica en qué hito de la etapa 1 se portó.
 
 export interface Pantalla {
   ruta: string;
@@ -28,9 +28,3 @@ export const PANTALLAS: Pantalla[] = [
   { ruta: "/jugador/dashboard", original: "screen-dashboard-general-jugador", titulo: "Dashboard general", volver: "/jugador", hito: "1.4" },
   { ruta: "/externo", original: "screen-externo", titulo: "Dashboard público", volver: "/", hito: "1.4" },
 ];
-
-export function pantalla(ruta: string): Pantalla {
-  const p = PANTALLAS.find((x) => x.ruta === ruta);
-  if (!p) throw new Error(`Pantalla no registrada: ${ruta}`);
-  return p;
-}
