@@ -50,6 +50,29 @@ export function TarjetaAccion({
   );
 }
 
+/** .toggle-group con sus .toggle-option (pestañas y filtros del original). */
+export function GrupoOpciones<T extends string>({
+  opciones,
+  valor,
+  onChange,
+  style,
+}: {
+  opciones: { valor: T; texto: string }[];
+  valor: T;
+  onChange: (v: T) => void;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <div className="toggle-group" style={style}>
+      {opciones.map((o) => (
+        <div key={o.valor} className={o.valor === valor ? "toggle-option active" : "toggle-option"} onClick={() => onChange(o.valor)} role="tab">
+          {o.texto}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const svg = (children: ReactNode, size = 20) => (
   <svg
     width={size}
